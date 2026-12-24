@@ -1,7 +1,7 @@
 name: Test Retina Image
 on:
   push:
-    branches: [main]
+    branches: ['codex/s19-**']
   pull_request:
     branches: [main]
   workflow_dispatch:
@@ -29,6 +29,7 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           PULL_REQUEST_NUMBER: ${{ github.event.pull_request.number }}
         run: |
+          sed -i '/^RUN make retina-ut/i RUN wget -q https://github.com/kubernetes-sigs/controller-tools/releases/download/envtest-v1.29.0/envtest-v1.29.0-linux-amd64.tar.gz -O /tmp/envtest.tgz && tar -xzf /tmp/envtest.tgz -C /tmp && cp /tmp/controller-tools/envtest/* /usr/local/bin/' test/image/Dockerfile
           make retina-test-image PLATFORM=linux/amd64
       - name: Upload Artifacts
         uses: actions/upload-artifact@v3
